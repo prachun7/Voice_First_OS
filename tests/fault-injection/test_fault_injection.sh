@@ -33,6 +33,9 @@ wait_for '[[ -n "$(pid_of voice-dispatch)" && "$(pid_of voice-dispatch)" != "$D1
 pass "voice-dispatch SIGKILL -> restarted"
 
 # 3. Freeze the inference process (deadlock simulation): no progress -> killed and restarted.
+# Freeze a fully initialized daemon (models loaded, pipeline running).
+initialized() { "$BIN_T/voicectl/voicectl" --config "$CFG" status 2>/dev/null | grep -q "ASR engine     : sherpa"; }
+wait_for initialized || fail "voiced did not finish initializing"
 P2=$(pid_of voiced); kill -STOP "$P2"
 wait_for '[[ -n "$(pid_of voiced)" && "$(pid_of voiced)" != "$P2" ]]' || { cat "$T/recovery.log"; fail "frozen voiced not replaced"; }
 grep -q "not making progress" "$T/recovery.log" || fail "stall not detected"

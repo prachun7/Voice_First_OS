@@ -106,6 +106,7 @@ class VoiceDaemon {
     sm_.on_transition([this](State f, Event e, State t, uint64_t g) { on_transition(f, e, t, g); });
     passwd* pw = getpwuid(getuid());
     user_ = pw ? pw->pw_name : std::to_string(getuid());
+    progress_ns_ = mono_ns();  // a freshly started process is not "stalled"
   }
 
   int run();

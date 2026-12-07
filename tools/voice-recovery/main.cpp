@@ -58,6 +58,9 @@ bool healthy(const ComponentSpec& c) {
   auto r = ipc_call(c.health_socket, c.name == "voiced" ? json{{"cmd", "ping"}} : json{{"protocol_version", 1}, {"type", "ping"}},
                     c.health_timeout_ms);
   if (!r) return false;
+  // Model loading legitimately makes no pipeline progress; it is bounded by
+  // the unit's TimeoutStartSec (120 s) instead of the stall threshold.
+  if (r->value("state", "") == "INITIALIZING") return (*r).value("progress_age_ms", 0.0) < 120000.0;
   if (r->contains("progress_age_ms")) return (*r)["progress_age_ms"].get<double>() < c.stall_ms;
   return true;
 }
