@@ -1,0 +1,64 @@
+# Final test run (clean clone 4d62a35, 2026-12-07T17:21:14+05:45)
+# host: 6.18.44-fc-v1300, 2 vCPU; build: 0 compiler warnings
+
+1/58 Test #1: RingBuffer.RejectsNonPowerOfTwo Passed 0.00 sec
+2/58 Test #2: RingBuffer.FifoAndOverrunCounting Passed 0.00 sec
+3/58 Test #3: RingBuffer.DrainDiscardsStaleData Passed 0.00 sec
+4/58 Test #4: RingBuffer.ConcurrentProducerConsumerPreservesOrder Passed 0.01 sec
+5/58 Test #5: Resampler.PreservesInBandToneAndRateRatio Passed 0.01 sec
+6/58 Test #6: Resampler.AttenuatesAboveNyquist Passed 0.01 sec
+7/58 Test #7: FrameAssembler.StereoInt16To16kMonoFrames Passed 0.00 sec
+8/58 Test #8: FrameAssembler.CountsDropsAndFlagsDiscontinuity Passed 0.00 sec
+9/58 Test #9: Wav.RoundTrip Passed 0.00 sec
+10/58 Test #10: Wav.RejectsGarbage Passed 0.00 sec
+11/58 Test #11: Config.LoadsShippedConfiguration Passed 0.00 sec
+12/58 Test #12: Config.RejectsUnknownKeysAndBadValues Passed 0.01 sec
+13/58 Test #13: Config.MissingFileIsAnError Passed 0.00 sec
+14/58 Test #14: Config.SafeModeKernelParameter Passed 0.00 sec
+15/58 Test #15: Text.WerFormula Passed 0.00 sec
+16/58 Test #16: IntentTest.ExampleFromSpecification Passed 0.00 sec
+17/58 Test #17: IntentTest.CorpusCommandsAllParse Passed 0.00 sec
+18/58 Test #18: IntentTest.SynonymsAndFillers Passed 0.00 sec
+19/58 Test #19: IntentTest.SpokenFilenames Passed 0.00 sec
+20/58 Test #20: IntentTest.TypedArgumentsAndAllowlist Passed 0.00 sec
+21/58 Test #21: IntentTest.Rejections Passed 0.00 sec
+22/58 Test #22: IntentTest.AmbiguityIsDetected Passed 0.00 sec
+23/58 Test #23: IntentTest.LowConfidenceRejected Passed 0.00 sec
+24/58 Test #24: IntentTest.ValidatorRejectsMalformedWireMessages Passed 0.00 sec
+25/58 Test #25: ArgValidation.Filenames Passed 0.00 sec
+26/58 Test #26: Policy.LevelsAndSessionRules Passed 0.00 sec
+27/58 Test #27: Policy.RateLimit Passed 0.00 sec
+28/58 Test #28: Speaker.CosineSimilarity Passed 0.00 sec
+29/58 Test #29: Speaker.VerifyRefusesUncalibratedThreshold Passed 0.00 sec
+30/58 Test #30: Speaker.QualityGate Passed 0.01 sec
+31/58 Test #31: StateMachine.HappyPathAndGenerations Passed 0.00 sec
+32/58 Test #32: StateMachine.IllegalTransitionsRejected Passed 0.00 sec
+33/58 Test #33: StateMachine.TableIsDeterministicAndComplete Passed 0.00 sec
+34/58 Test #34: StateMachine.SafeModeAndMute Passed 0.00 sec
+35/58 Test #35: BoundedQueue.NeverBlocksProducer Passed 0.01 sec
+36/58 Test #36: Backoff.ScheduleFromSpecification Passed 0.00 sec
+37/58 Test #37: Integrity.Sha256KnownVectors Passed 0.01 sec
+38/58 Test #38: Integrity.CorruptedOrUnknownModelRejected Passed 0.01 sec
+39/58 Test #39: Sandbox.PathTraversalIsRefusedByTheKernel Passed 0.00 sec
+40/58 Test #40: Sandbox.SymlinksAreNotFollowed Passed 0.00 sec
+41/58 Test #41: Sandbox.SymlinkSwapRaceCannotEscape Passed 0.08 sec
+42/58 Test #42: Sandbox.ShortReadsAndLimits Passed 0.01 sec
+43/58 Test #43: Sandbox.SeqpacketPreservesBoundariesAndRejectsOversize Passed 0.06 sec
+44/58 Test #44: Sandbox.SocketFileIsPrivate Passed 0.01 sec
+45/58 Test #45: Sandbox.TamperedOrLooseProfilesRejected Passed 0.01 sec
+46/58 Test #46: DuplicateFilter.ReplaysRejectedAndBounded Passed 0.00 sec
+47/58 Test #47: DispatcherTest.ExecutesValidCommandWithRealSyscall Passed 0.01 sec
+48/58 Test #48: DispatcherTest.RejectsWrongUidStaleGenerationReplayAndUnconfirmed Passed 0.01 sec
+49/58 Test #49: DispatcherTest.GenerationNeverGoesBackwards Passed 0.01 sec
+50/58 Test #50: DispatcherTest.AdministrativeOperationsRefusedFromVoice Passed 0.01 sec
+51/58 Test #51: DispatcherTest.ControlIntentsAreNotExecutable Passed 0.01 sec
+52/58 Test #52: DispatcherTest.UnallowlistedApplicationCannotBeInjected Passed 0.01 sec
+53/58 Test #53: DispatcherTest.UncertainOutcomeAfterCrashIsReported Passed 0.01 sec
+54/58 Test #54: test_fault_injection Passed 45.23 sec
+55/58 Test #55: test_boot Passed 106.65 sec
+56/58 Test #56: test_audio_backends Passed 24.19 sec
+57/58 Test #57: test_e2e_voice Passed 96.07 sec
+58/58 Test #58: test_lab_trace Passed 0.34 sec
+
+100% tests passed, 0 tests failed out of 58
+Total Test time (real) = 272.90 sec
