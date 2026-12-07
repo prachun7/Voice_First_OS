@@ -1,0 +1,331 @@
+{
+  "conditions": {
+    "clean": {
+      "D": 17,
+      "I": 13,
+      "N": 392,
+      "S": 111,
+      "argument_accuracy": 0.2833333333333333,
+      "cer": 0.14340344168260039,
+      "exact_transcript_rate": 0.2833333333333333,
+      "intent_accuracy": 0.2916666666666667,
+      "n": 120,
+      "rtf": 1.4057228272640043,
+      "wer": 0.3596938775510204,
+      "wrong_command_rate": 0.008333333333333333
+    },
+    "snr10": {
+      "D": 21,
+      "I": 21,
+      "N": 392,
+      "S": 153,
+      "argument_accuracy": 0.175,
+      "cer": 0.21175908221797324,
+      "exact_transcript_rate": 0.175,
+      "intent_accuracy": 0.20833333333333334,
+      "n": 120,
+      "rtf": 1.4185321439623284,
+      "wer": 0.49744897959183676,
+      "wrong_command_rate": 0.0
+    }
+  },
+  "engine": "sherpa-streaming",
+  "errors_sample": [
+    {
+      "hyp": "those system information",
+      "id": "en_US-libritts_r-medium-s025-v090-c00-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show system information"
+    },
+    {
+      "hyp": "those system information",
+      "id": "en_US-libritts_r-medium-s025-v090-c00-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show system information"
+    },
+    {
+      "hyp": "to remember usage",
+      "id": "en_US-libritts_r-medium-s025-v090-c01-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show memory usage"
+    },
+    {
+      "hyp": "you remember usage",
+      "id": "en_US-libritts_r-medium-s025-v090-c01-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show memory usage"
+    },
+    {
+      "hyp": "your processor information",
+      "id": "en_US-libritts_r-medium-s025-v090-c02-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show processor information"
+    },
+    {
+      "hyp": "your processor information",
+      "id": "en_US-libritts_r-medium-s025-v090-c02-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show processor information"
+    },
+    {
+      "hyp": "west fines",
+      "id": "en_US-libritts_r-medium-s025-v090-c03-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "list files"
+    },
+    {
+      "hyp": "created directory called projects",
+      "id": "en_US-libritts_r-medium-s025-v090-c05-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "create a directory called projects"
+    },
+    {
+      "hyp": "we defile notes",
+      "id": "en_US-libritts_r-medium-s025-v090-c06-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "read the file notes"
+    },
+    {
+      "hyp": "we defile notes",
+      "id": "en_US-libritts_r-medium-s025-v090-c06-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "read the file notes"
+    },
+    {
+      "hyp": "your discus usage",
+      "id": "en_US-libritts_r-medium-s025-v090-c07-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show disk usage"
+    },
+    {
+      "hyp": "your discusage",
+      "id": "en_US-libritts_r-medium-s025-v090-c07-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show disk usage"
+    },
+    {
+      "hyp": "to running processes",
+      "id": "en_US-libritts_r-medium-s025-v090-c08-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show running processes"
+    },
+    {
+      "hyp": "the willing processes",
+      "id": "en_US-libritts_r-medium-s025-v090-c08-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show running processes"
+    },
+    {
+      "hyp": "tart the calculator",
+      "id": "en_US-libritts_r-medium-s025-v090-c09-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "start the calculator"
+    },
+    {
+      "hyp": "tart the calculator",
+      "id": "en_US-libritts_r-medium-s025-v090-c09-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "start the calculator"
+    },
+    {
+      "hyp": "resume listen",
+      "id": "en_US-libritts_r-medium-s025-v090-c11-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "resume listening"
+    },
+    {
+      "hyp": "and people last result",
+      "id": "en_US-libritts_r-medium-s025-v090-c12-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "repeat the last result"
+    },
+    {
+      "hyp": "kent to the command",
+      "id": "en_US-libritts_r-medium-s025-v090-c13-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "cancel the command"
+    },
+    {
+      "hyp": "and to recovery mood",
+      "id": "en_US-libritts_r-medium-s025-v090-c14-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "enter recovery mode"
+    },
+    {
+      "hyp": "and to recovery most",
+      "id": "en_US-libritts_r-medium-s025-v090-c14-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "enter recovery mode"
+    },
+    {
+      "hyp": "creat a foul called notes",
+      "id": "en_US-libritts_r-medium-s025-v090-c15-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "create a file called notes"
+    },
+    {
+      "hyp": "creative thou cold notes",
+      "id": "en_US-libritts_r-medium-s025-v090-c15-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "create a file called notes"
+    },
+    {
+      "hyp": "great efforder called reports",
+      "id": "en_US-libritts_r-medium-s025-v090-c16-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "create a folder called reports"
+    },
+    {
+      "hyp": "greet a folder called reports",
+      "id": "en_US-libritts_r-medium-s025-v090-c16-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "create a folder called reports"
+    },
+    {
+      "hyp": "was the files and projects",
+      "id": "en_US-libritts_r-medium-s025-v090-c17-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "list the files in projects"
+    },
+    {
+      "hyp": "mister files and prejuds",
+      "id": "en_US-libritts_r-medium-s025-v090-c17-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "list the files in projects"
+    },
+    {
+      "hyp": "show the process ide",
+      "id": "en_US-libritts_r-medium-s025-v090-c18-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show the process id"
+    },
+    {
+      "hyp": "shall the process i be",
+      "id": "en_US-libritts_r-medium-s025-v090-c18-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "show the process id"
+    },
+    {
+      "hyp": "to lead the vile notes",
+      "id": "en_US-libritts_r-medium-s025-v090-c20-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "delete the file notes"
+    },
+    {
+      "hyp": "to meet the vile notes",
+      "id": "en_US-libritts_r-medium-s025-v090-c20-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "delete the file notes"
+    },
+    {
+      "hyp": "were named the file notes to ideas",
+      "id": "en_US-libritts_r-medium-s025-v090-c21-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "rename the file notes to ideas"
+    },
+    {
+      "hyp": "who name a vile notes to ideas",
+      "id": "en_US-libritts_r-medium-s025-v090-c21-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "rename the file notes to ideas"
+    },
+    {
+      "hyp": "escapid",
+      "id": "en_US-libritts_r-medium-s025-v090-c23-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "test getpid"
+    },
+    {
+      "hyp": "peschepid",
+      "id": "en_US-libritts_r-medium-s025-v090-c23-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "test getpid"
+    },
+    {
+      "hyp": "pestiname",
+      "id": "en_US-libritts_r-medium-s025-v090-c24-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "test uname"
+    },
+    {
+      "hyp": "pestiname",
+      "id": "en_US-libritts_r-medium-s025-v090-c24-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "test uname"
+    },
+    {
+      "hyp": "pestphile writing",
+      "id": "en_US-libritts_r-medium-s025-v090-c25-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "test file writing"
+    },
+    {
+      "hyp": "pestile writing",
+      "id": "en_US-libritts_r-medium-s025-v090-c25-snr10",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "test file writing"
+    },
+    {
+      "hyp": "this process creation",
+      "id": "en_US-libritts_r-medium-s025-v090-c26-clean",
+      "intent": "",
+      "parse": "unknown_intent",
+      "ref": "test process creation"
+    }
+  ],
+  "first_utterance_ms_cold": 2137.443898,
+  "int8": true,
+  "load_ms": 9192.705634,
+  "model": "/home/claude/VoiceOS/models/asr/sherpa-onnx-streaming-zipformer-en-2023-06-26",
+  "parse_us": {
+    "max": 28123.566,
+    "mean": 122.21342499999999,
+    "min": 2.561,
+    "n": 240,
+    "p50": 4.371,
+    "p95": 7.975,
+    "p99": 46.531
+  },
+  "split": "test",
+  "threads": 2,
+  "utterances": 240
+}

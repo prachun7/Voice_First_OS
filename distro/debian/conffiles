@@ -1,0 +1,11 @@
+/etc/voiceos/audio.toml
+/etc/voiceos/commands.json
+/etc/voiceos/keywords/fallback-commands.phrases
+/etc/voiceos/keywords/fallback-commands.txt
+/etc/voiceos/keywords/hotwords-zipformer-en-2023-06-26.txt
+/etc/voiceos/keywords/hotwords.phrases
+/etc/voiceos/keywords/wake.phrases
+/etc/voiceos/keywords/wake.txt
+/etc/voiceos/policy.toml
+/etc/voiceos/recovery.toml
+/etc/voiceos/voiceos.toml

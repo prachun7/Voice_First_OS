@@ -1,0 +1,26 @@
+# Minimal base: kernel, systemd, logins, networking, recovery tools.
+linux-image-amd64
+systemd
+systemd-sysv
+systemd-timesyncd
+dbus-user-session
+libpam-systemd
+polkitd
+pkexec
+sudo
+login
+passwd
+network-manager
+openssh-client
+ca-certificates
+less
+nano
+vim-tiny
+bash-completion
+locales
+console-setup
+keyboard-configuration
+# Live system
+live-boot
+live-config
+live-config-systemd

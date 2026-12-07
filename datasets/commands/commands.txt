@@ -1,0 +1,32 @@
+# VoiceOS command corpus (reference transcripts). One utterance per line.
+# The expected intent and arguments are in commands.expected.jsonl.
+show system information
+show memory usage
+show processor information
+list files
+open terminal
+create a directory called projects
+read the file notes
+show disk usage
+show running processes
+start the calculator
+stop listening
+resume listening
+repeat the last result
+cancel the command
+enter recovery mode
+create a file called notes
+create a folder called reports
+list the files in projects
+show the process id
+lock the screen
+delete the file notes
+rename the file notes to ideas
+test directory creation
+test getpid
+test uname
+test file writing
+test process creation
+test memory allocation
+test pipes
+test context switching

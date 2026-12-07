@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>VoiceOS</vendor>
+  <action id="org.voiceos.enroll">
+    <description>Enroll or replace your VoiceOS voice profile</description>
+    <message>Authentication is required to enroll your voice for VoiceOS</message>
+    <defaults>
+      <!-- Always re-enter the user's own password; never cached, never by voice. -->
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

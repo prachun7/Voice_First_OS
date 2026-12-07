@@ -1,0 +1,23 @@
+# Optional: runs a single experiment in a stronger sandbox than voice-lab's own
+# (seccomp + rlimits). Usage: systemctl --user start voice-lab@getpid.service
+[Unit]
+Description=VoiceOS syscall laboratory experiment (%i)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/voice-lab --test %i --workspace %S/voiceos/lab --json
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=tmpfs
+ReadWritePaths=%S/voiceos/lab
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=256M
+TasksMax=16
+RuntimeMaxSec=30

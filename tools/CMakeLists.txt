@@ -1,0 +1,6 @@
+file(GLOB TOOL_DIRS LIST_DIRECTORIES true ${CMAKE_CURRENT_SOURCE_DIR}/*)
+foreach(d IN LISTS TOOL_DIRS)
+  if(IS_DIRECTORY ${d} AND EXISTS ${d}/CMakeLists.txt)
+    add_subdirectory(${d})
+  endif()
+endforeach()

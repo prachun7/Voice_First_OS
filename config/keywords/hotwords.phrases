@@ -1,0 +1,34 @@
+# Command vocabulary for contextual biasing of the primary ASR. Generated into
+# hotwords-<model>.txt with: datasets/tools/text2keywords.py --hotwords
+show system information
+show memory usage
+show processor information
+show disk usage
+show running processes
+show the process id
+list files
+list the files in
+create a directory called
+create a folder called
+create a file called
+read the file
+delete the file
+rename the file
+open terminal
+start the calculator
+stop listening
+resume listening
+repeat the last result
+cancel the command
+enter recovery mode
+lock the screen
+confirm
+test directory creation
+test getpid
+test uname
+test file writing
+test file reading
+test process creation
+test memory allocation
+test pipes
+test context switching

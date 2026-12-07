@@ -1,0 +1,13 @@
+{
+  "operation_overhead_factor": 3.8154518539405045,
+  "runs": 10,
+  "test": "mkdir",
+  "traced": {
+    "operation_us_median": 108.252,
+    "process_wall_ms_median": 26.049138
+  },
+  "untraced": {
+    "operation_us_median": 28.372,
+    "process_wall_ms_median": 5.653894
+  }
+}

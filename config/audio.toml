@@ -1,0 +1,21 @@
+[capture]
+backend = "alsa"         # alsa | wav | pipewire (uses the ALSA "pipewire" PCM from pipewire-alsa)
+device = "default"
+wav_path = ""
+wav_realtime = true
+frame_ms = 20            # 10 or 20
+target_rate = 16000
+ring_frames = 512        # power of two; 512 x 20 ms = 10.24 s of headroom
+preroll_ms = 400
+realtime_capture = false # SCHED_FIFO for the capture thread only (needs RLIMIT_RTPRIO)
+realtime_priority = 10
+
+[preprocess]
+# Defaults are conservative: only DC removal. Evaluate others with
+# benchmarks/inference/preprocess_eval.sh before enabling.
+dc_removal = true
+highpass = false
+highpass_hz = 80.0
+agc = false
+agc_target_dbfs = -20.0
+normalize = false

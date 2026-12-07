@@ -1,0 +1,248 @@
+{
+  "manifest_version": 1,
+  "notes": "All artifacts are pinned by URL and SHA-256. scripts/fetch-models.sh verifies every checksum before unpacking; the daemon re-verifies the per-file checksums listed under 'files' before loading. License fields marked 'verify' have not been confirmed against the upstream training-data terms.",
+  "runtime": [
+    {
+      "name": "sherpa-onnx-shared-lib",
+      "version": "2.0.3",
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.3/sherpa-onnx-v2.0.3-linux-x64-shared-lib.tar.bz2",
+      "sha256": "898e710a00ae0ed64e82d8696f65e40969e18c65e664b41fa80c52c4d865bd33",
+      "headers_from": "git tag v2.0.3 (commit 38016c6e0622e90bf417c35e8b47e0eb805af417): sherpa-onnx/c-api/c-api.h",
+      "contains": [
+        "libsherpa-onnx-c-api.so",
+        "libsherpa-onnx-cxx-api.so",
+        "libonnxruntime.so"
+      ],
+      "license": "Apache-2.0 (sherpa-onnx); MIT (ONNX Runtime)",
+      "dest": "third_party/sherpa-onnx"
+    }
+  ],
+  "models": [
+    {
+      "name": "sherpa-onnx-streaming-zipformer-en-2023-06-26",
+      "role": "asr.primary",
+      "required": true,
+      "version": "2023-06-26",
+      "architecture": "Streaming Zipformer transducer (chunk-16, left-context-128), BPE-500 tokens",
+      "languages": [
+        "en"
+      ],
+      "quantization": [
+        "fp32",
+        "int8"
+      ],
+      "size_bytes": 310414022,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-2023-06-26.tar.bz2",
+      "sha256": "639e25b578e9e997131402199419c13a941f8e4e198e2da1ce57dbf5cf401282",
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3",
+        "onnxruntime (bundled)"
+      ],
+      "license": "Apache-2.0 (icefall recipe); trained on LibriSpeech (CC BY 4.0)",
+      "input_format": "16 kHz mono float32 PCM in [-1,1], 80-dim fbank computed internally",
+      "dest": "models/asr/sherpa-onnx-streaming-zipformer-en-2023-06-26",
+      "files": {
+        "decoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx": "780c63ee94c7cfa314211172e5d09b406c0da2beab5c40ea2f54cc95670b76a5",
+        "decoder-epoch-99-avg-1-chunk-16-left-128.onnx": "85914f840b71110487ece7a30ebd0bd4b8fb5c2623215bba3aa5ab4c138fc591",
+        "encoder-epoch-99-avg-1-chunk-16-left-128.int8.onnx": "5022b2eca5b19d1bc104fcf33e26bc32604b7df553cd2e1f62e31dc7b05e9c87",
+        "encoder-epoch-99-avg-1-chunk-16-left-128.onnx": "d1d74ba2fd9ce2186662cec93eab9f9c102d97a18e86dafdaf584776c961ab1d",
+        "joiner-epoch-99-avg-1-chunk-16-left-128.int8.onnx": "abd5e30f3f16fc510605c6029dba33f10e4386bd75c5bdc30cf94076864db10d",
+        "joiner-epoch-99-avg-1-chunk-16-left-128.onnx": "5fe99bb91ea035ab82765f65955b6a9cd2f8b7ebd320761e432d16e432dcaad9",
+        "tokens.txt": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+      }
+    },
+    {
+      "name": "sherpa-onnx-streaming-zipformer-en-20M-2023-02-17",
+      "role": "asr.low-resource (optional)",
+      "version": "2023-02-17",
+      "architecture": "Streaming Zipformer transducer (encoder/decoder/joiner), BPE-500 tokens",
+      "languages": [
+        "en"
+      ],
+      "quantization": [
+        "fp32",
+        "int8"
+      ],
+      "size_bytes": 127887156,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17.tar.bz2",
+      "sha256": "9c559283e8498d3fe95913c79ca1cb454bb26281ac2b102b41306c7d752765d9",
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3",
+        "onnxruntime (bundled)"
+      ],
+      "license": "Apache-2.0 (icefall recipe); trained on LibriSpeech (CC BY 4.0)",
+      "input_format": "16 kHz mono float32 PCM in [-1,1], 80-dim fbank computed internally",
+      "dest": "models/asr/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17",
+      "files": {
+        "encoder-epoch-99-avg-1.int8.onnx": "3810755ce7c3ab26b42a8bcf39d191308fa27fb0f53358823ba46141d03b7eb3",
+        "decoder-epoch-99-avg-1.int8.onnx": "21e2a2acd961b3ac72f55be2f10f1a285e1b0b0ba010d7c0b6eab141411b163c",
+        "joiner-epoch-99-avg-1.int8.onnx": "e085d73b593cf9b0707f370dbd656d58327d3fe36d80d849202ef81df02cb01e",
+        "encoder-epoch-99-avg-1.onnx": "f77a22f4ff94604e1afb2aeb13504d7699363528c047c97d3436087c95c9b659",
+        "decoder-epoch-99-avg-1.onnx": "45a7f940ecfb53d89fa270ad11b88b961e53a317203eb24b1c8e95ed208b0f30",
+        "joiner-epoch-99-avg-1.onnx": "343e17dffa4f386ca206e00d3c406908f68f473c3d35968d6c3cddd5b8559a94",
+        "tokens.txt": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+      },
+      "required": false,
+      "notes": "Smaller model. Measured on this project: a fresh stream deletes ~1 s of leading speech (mitigated by warm-up) and WER is higher than the 2023-06-26 model; see docs/models.md."
+    },
+    {
+      "name": "sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01",
+      "role": "wakeword+asr.fallback",
+      "version": "2024-01-01",
+      "architecture": "Streaming Zipformer transducer keyword spotter, BPE-500 tokens",
+      "languages": [
+        "en"
+      ],
+      "quantization": [
+        "fp32",
+        "int8"
+      ],
+      "size_bytes": 17626723,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01.tar.bz2",
+      "sha256": "f170013b4716e41b62b9bfd809687c207cef798ef9bc6534d524e17af9b6561a",
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3"
+      ],
+      "license": "Apache-2.0 (icefall recipe); trained on GigaSpeech \u2014 verify data terms before redistribution",
+      "input_format": "16 kHz mono float32 PCM",
+      "dest": "models/wakeword/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01",
+      "files": {
+        "encoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": "1e721676515bcd42a186979733981213c66c80db680e1cc582dfedf3be76e678",
+        "decoder-epoch-12-avg-2-chunk-16-left-64.int8.onnx": "e40ff43297abe815e8898494c17e71bba2152d9d40fa3eb803f75d0f7533329a",
+        "joiner-epoch-12-avg-2-chunk-16-left-64.int8.onnx": "eae9da0c7e1e6c6a3f4cc42d167899c388f6c6701b94cb96320e4f55df79624c",
+        "tokens.txt": "fd2ded4050a55d2b1578870ba8697d02371980217806b7558bd0a5cc60f3ba53",
+        "bpe.model": "c8a2a0129c4ab8e463164c142f82d25649661b122c8cd0b7aab5c9e80b90ad24"
+      },
+      "required": true
+    },
+    {
+      "name": "wespeaker_en_voxceleb_resnet34_LM",
+      "role": "speaker.embedding",
+      "version": "wespeaker voxceleb resnet34_LM (sherpa-onnx export)",
+      "architecture": "ResNet34 speaker embedding, 256-dim, large-margin fine-tuned. Chosen because no ECAPA-TDNN English export is published under the sherpa-onnx speaker-recongition-models release (checked: 3dspeaker_speech_ecapa_tdnn_sv_en_voxceleb_16k.onnx returned HTTP 404).",
+      "languages": [
+        "language-independent (trained on VoxCeleb)"
+      ],
+      "quantization": [
+        "fp32"
+      ],
+      "size_bytes": 26530550,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/wespeaker_en_voxceleb_resnet34_LM.onnx",
+      "sha256": "e9848563da86f263117134dfd7ad63c92355b37de492b55e325400c9d9c39012",
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3"
+      ],
+      "license": "Apache-2.0 (WeSpeaker code); trained on VoxCeleb (CC BY 4.0) \u2014 verify",
+      "input_format": "16 kHz mono float32 PCM",
+      "dest": "models/speaker/wespeaker_en_voxceleb_resnet34_LM.onnx",
+      "required": true
+    },
+    {
+      "name": "silero_vad",
+      "role": "vad",
+      "version": "sherpa-onnx asr-models release copy",
+      "architecture": "Silero VAD (ONNX)",
+      "languages": [
+        "language-independent"
+      ],
+      "quantization": [
+        "fp32"
+      ],
+      "size_bytes": 643854,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/silero_vad.onnx",
+      "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3"
+      ],
+      "license": "MIT",
+      "input_format": "16 kHz mono float32 PCM, 512-sample windows",
+      "dest": "models/vad/silero_vad.onnx",
+      "required": true
+    },
+    {
+      "name": "vits-piper-en_US-libritts_r-medium",
+      "role": "tts.neural + dataset synthesis (optional)",
+      "required": false,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-libritts_r-medium.tar.bz2",
+      "sha256": "10dc268f3e371696d721486123e2705a9fc1faa113491979fde4d88dba1f1b1c",
+      "size_bytes": 82038311,
+      "architecture": "VITS (Piper export); phonemes from system espeak-ng (sherpa-onnx 2.x has no built-in VITS frontend)",
+      "languages": [
+        "en"
+      ],
+      "quantization": [
+        "fp32"
+      ],
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3",
+        "espeak-ng"
+      ],
+      "license": "MIT (Piper); trained on LibriTTS-R (CC BY 4.0) \u2014 verify",
+      "input_format": "IPA phoneme code points",
+      "dest": "models/tts/vits-piper-en_US-libritts_r-medium"
+    },
+    {
+      "name": "vits-piper-en_GB-alan-medium",
+      "role": "tts.neural + dataset synthesis (optional)",
+      "required": false,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_GB-alan-medium.tar.bz2",
+      "sha256": "a48d4017da0f77668b27bed63fe6e04dd64c6397e1fadad4f460efb0ef7c9012",
+      "size_bytes": 67220121,
+      "architecture": "VITS (Piper export); phonemes from system espeak-ng (sherpa-onnx 2.x has no built-in VITS frontend)",
+      "languages": [
+        "en"
+      ],
+      "quantization": [
+        "fp32"
+      ],
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3",
+        "espeak-ng"
+      ],
+      "license": "MIT (Piper); voice data terms \u2014 verify",
+      "input_format": "IPA phoneme code points",
+      "dest": "models/tts/vits-piper-en_GB-alan-medium"
+    },
+    {
+      "name": "vits-piper-en_US-lessac-medium",
+      "role": "tts.neural + dataset synthesis (optional)",
+      "required": false,
+      "source_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-lessac-medium.tar.bz2",
+      "sha256": "9e3febfacf0abf4270172d2958bcec246032b7e88efc2720840cc80c93de334e",
+      "size_bytes": 67230653,
+      "architecture": "VITS (Piper export); phonemes from system espeak-ng (sherpa-onnx 2.x has no built-in VITS frontend)",
+      "languages": [
+        "en"
+      ],
+      "quantization": [
+        "fp32"
+      ],
+      "runtime_dependencies": [
+        "sherpa-onnx>=2.0.3",
+        "espeak-ng"
+      ],
+      "license": "MIT (Piper); Lessac voice terms \u2014 verify",
+      "input_format": "IPA phoneme code points",
+      "dest": "models/tts/vits-piper-en_US-lessac-medium"
+    }
+  ],
+  "tts": [
+    {
+      "name": "espeak-ng",
+      "role": "tts",
+      "version": "distribution package (Ubuntu 24.04: 1.51; Debian 13: see package-lists)",
+      "source": "distribution package libespeak-ng1 / espeak-ng-data",
+      "license": "GPL-3.0-or-later"
+    }
+  ],
+  "unavailable_in_build_environment": [
+    {
+      "name": "Vosk small English model",
+      "reason": "alphacephei.com blocked by the build sandbox egress policy; adapter not built"
+    },
+    {
+      "name": "whisper.cpp ggml model",
+      "reason": "huggingface.co blocked by the build sandbox egress policy; dictation engine not integrated yet"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+#!/bin/sh
+# VoiceOS: enable the user target for all users. Nothing is enabled at the
+# system level; boot and login never depend on VoiceOS.
+set -e
+if [ "$1" = "configure" ] && command -v systemctl >/dev/null 2>&1; then
+  systemctl --global enable voiceos.target >/dev/null 2>&1 || true
+fi
+exit 0

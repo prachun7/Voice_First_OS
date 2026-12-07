@@ -1,0 +1,3 @@
+# ADR 0003 — Three processes, not nine services
+
+**Status:** accepted for the prototype. **Decision:** `voiced` (all audio/ML/intent/policy modules), `voice-dispatch` (only OS-touching component), `voice-recovery` (independent supervisor); `voice-lab` is spawned per experiment. **Why:** high-rate audio stays in an in-process SPSC ring (no per-frame IPC); the security boundary that matters is between untrusted-audio parsing and OS execution, which is preserved; recovery must not depend on the ASR process. **Revisit when:** benchmarks show a component needs its own scheduling, memory limits or restart domain.

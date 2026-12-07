@@ -1,0 +1,10 @@
+[Unit]
+Description=VoiceOS voice-first interface (user session)
+Documentation=file:///usr/share/doc/voiceos/architecture.md
+# Pulled in by the graphical/login session, never by the system boot: the
+# operating system boots, and users log in, whether or not VoiceOS works.
+Wants=voice-dispatch.service voiced.service voice-recovery.service
+After=default.target
+
+[Install]
+WantedBy=default.target

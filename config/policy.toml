@@ -1,0 +1,23 @@
+[workspace]
+# Voice commands may only touch files beneath this directory.
+root = "~/VoiceOSWorkspace"
+
+[limits]
+confirmation_timeout_ms = 8000
+max_read_bytes = 4096
+max_write_bytes = 65536
+rate_limit_per_minute = 30
+
+[privileged]
+# Level 3 (shutdown, restart, packages, kernel settings) is never authorized by
+# voice alone. When false, the voice path refuses and points to `voicectl power`,
+# which goes through systemd-logind and polkit.
+allow_voice_level3 = false
+
+[applications]
+# name=absolute-path. Only these may be launched by voice; argv is fixed.
+allow = [
+  "terminal=/usr/bin/x-terminal-emulator",
+  "calculator=/usr/bin/gnome-calculator",
+  "editor=/usr/bin/nano",
+]

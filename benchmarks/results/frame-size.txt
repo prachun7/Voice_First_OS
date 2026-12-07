@@ -1,0 +1,4 @@
+config {'wer': 0.013, 'rtf': 0.081, 'compute_s': 2.28}
+config {'wer': 0.013, 'rtf': 0.093, 'compute_s': 2.627}
+/home/claude/scratch/cfg10 {'wer': 0.013, 'rtf': 0.083, 'compute_s': 2.339}
+/home/claude/scratch/cfg10 {'wer': 0.013, 'rtf': 0.069, 'compute_s': 1.952}

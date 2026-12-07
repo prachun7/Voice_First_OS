@@ -1,0 +1,9 @@
+[backoff]
+# Attempt 1 immediate, then 2, 4, 8, 15 s, then capped at max_ms.
+schedule_ms = [0, 2000, 4000, 8000, 15000]
+max_ms = 30000
+degraded_after_failures = 5
+
+[watchdog]
+asr_stall_ms = 5000
+watchdog_ms = 10000

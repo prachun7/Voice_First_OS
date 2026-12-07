@@ -1,0 +1,52 @@
+[Unit]
+Description=VoiceOS voice daemon (audio, wake word, ASR, speaker verification, intent)
+Documentation=file:///usr/share/doc/voiceos/architecture.md
+PartOf=voiceos.target
+Wants=voice-dispatch.service
+After=voice-dispatch.service pipewire.service
+# Safe mode: kernel parameter or `voicectl safe-mode on`.
+ConditionKernelCommandLine=!voiceos.safe_mode=1
+ConditionPathExists=!%S/voiceos/disabled
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+# voiced implements sd_notify READY=1, and sends WATCHDOG=1 only from its
+# pipeline thread after processing work, so a stalled model call stops the
+# heartbeat and systemd restarts the process (recovery level 2).
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/voiced --config /etc/voiceos
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=10s
+TimeoutStartSec=120s
+TimeoutStopSec=10s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%S/voiceos
+ReadOnlyPaths=/usr/share/voiceos
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+# Microphone access needs /dev/snd (group "audio" or logind ACL), and
+# PipeWire needs the user's runtime socket; both remain reachable.
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+# Only the capture thread may request SCHED_FIFO (audio.toml realtime_capture);
+# inference never runs real-time. LimitRTPRIO bounds what it may ask for.
+LimitRTPRIO=20
+LimitRTTIME=200000
+Nice=-2
+MemoryMax=2G
+TasksMax=64
+
+[Install]
+WantedBy=voiceos.target

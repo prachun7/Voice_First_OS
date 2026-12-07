@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fail the build if the VoiceOS packages or models are missing or corrupt.
+set -e
+test -x /usr/bin/voiced
+test -x /usr/bin/voicectl
+VOICEOS_CONFIG=/etc/voiceos /usr/bin/voicectl --config /etc/voiceos models

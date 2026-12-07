@@ -1,0 +1,3 @@
+# Optional PREEMPT_RT kernel, installed side by side with the stock kernel
+# (which stays the default GRUB entry). Remove this file for a smaller image.
+linux-image-rt-amd64

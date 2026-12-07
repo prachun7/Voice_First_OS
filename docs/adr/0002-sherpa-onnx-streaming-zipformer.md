@@ -1,0 +1,3 @@
+# ADR 0002 — sherpa-onnx streaming Zipformer as the primary ASR
+
+**Status:** accepted. **Decision:** sherpa-onnx v2.0.3 C API (prebuilt shared library, pinned by SHA-256) with `sherpa-onnx-streaming-zipformer-en-2023-06-26` (int8). **Measured basis:** on the three LibriSpeech samples shipped with the models it produced 0 word errors out of 77, versus 6/77 for the 20M model; the 20M model also deletes leading speech on fresh streams (see `docs/models.md`). **Consequences:** about 4 s of model load at startup on the 2-vCPU dev VM; a 1 s silence warm-up per new stream; endpoint resets keep one continuous stream.

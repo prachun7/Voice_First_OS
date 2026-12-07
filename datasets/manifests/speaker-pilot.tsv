@@ -1,0 +1,23 @@
+# Human speaker-verification pilot set (sr-data, Apache-2.0: https://github.com/csukuangfj/sr-data).
+# ${SR_DATA} = local clone of that repository. dev and eval speakers do not overlap.
+# speaker	wav	split
+fangjun	${SR_DATA}/enroll/fangjun-sr-1.wav	dev
+fangjun	${SR_DATA}/enroll/fangjun-sr-2.wav	dev
+fangjun	${SR_DATA}/enroll/fangjun-sr-3.wav	dev
+leijun	${SR_DATA}/enroll/leijun-sr-1.wav	dev
+leijun	${SR_DATA}/enroll/leijun-sr-2.wav	dev
+liudehua	${SR_DATA}/enroll/liudehua-sr-1.wav	dev
+liudehua	${SR_DATA}/enroll/liudehua-sr-2.wav	dev
+fangjun	${SR_DATA}/test/fangjun-test-sr-1.wav	dev
+fangjun	${SR_DATA}/test/fangjun-test-sr-2.wav	dev
+leijun	${SR_DATA}/test/leijun-test-sr-1.wav	dev
+leijun	${SR_DATA}/test/leijun-test-sr-2.wav	dev
+leijun	${SR_DATA}/test/leijun-test-sr-3.wav	dev
+liudehua	${SR_DATA}/test/liudehua-test-sr-1.wav	dev
+liudehua	${SR_DATA}/test/liudehua-test-sr-2.wav	dev
+3d-cn-1	${SR_DATA}/test/3d-speaker/speaker1_a_cn_16k.wav	eval
+3d-en-1	${SR_DATA}/test/3d-speaker/speaker1_a_en_16k.wav	eval
+3d-cn-1	${SR_DATA}/test/3d-speaker/speaker1_b_cn_16k.wav	eval
+3d-en-1	${SR_DATA}/test/3d-speaker/speaker1_b_en_16k.wav	eval
+3d-cn-2	${SR_DATA}/test/3d-speaker/speaker2_a_cn_16k.wav	eval
+3d-en-2	${SR_DATA}/test/3d-speaker/speaker2_a_en_16k.wav	eval

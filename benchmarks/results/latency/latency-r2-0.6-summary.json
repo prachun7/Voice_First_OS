@@ -1,0 +1,64 @@
+{
+ "n": 9,
+ "rule2_min_trailing_silence_s": 0.6,
+ "endpoint (t2-t1)": {
+  "p50_ms": 1042.316,
+  "p95_ms": 1249.492,
+  "max_ms": 1249.492,
+  "min_ms": 878.097
+ },
+ "asr_finalize (t3-t2)": {
+  "p50_ms": 0.132,
+  "p95_ms": 0.176,
+  "max_ms": 0.176,
+  "min_ms": 0.112
+ },
+ "speaker_verify (t4-t3)": {
+  "p50_ms": 105.775,
+  "p95_ms": 165.81,
+  "max_ms": 165.81,
+  "min_ms": 67.475
+ },
+ "intent_parse (t5-t4)": {
+  "p50_ms": 0.055,
+  "p95_ms": 0.077,
+  "max_ms": 0.077,
+  "min_ms": 0.037
+ },
+ "policy (t6-t5)": {
+  "p50_ms": 0.055,
+  "p95_ms": 0.078,
+  "max_ms": 0.078,
+  "min_ms": 0.037
+ },
+ "ipc_to_dispatch (t8-t6)": {
+  "p50_ms": 0.284,
+  "p95_ms": 1.563,
+  "max_ms": 1.563,
+  "min_ms": 0.181
+ },
+ "operation (t9-t8)": {
+  "p50_ms": 0.108,
+  "p95_ms": 0.732,
+  "max_ms": 0.732,
+  "min_ms": 0.009
+ },
+ "result_to_feedback (t10-t9)": {
+  "p50_ms": 0.368,
+  "p95_ms": 0.573,
+  "max_ms": 0.573,
+  "min_ms": 0.089
+ },
+ "END-OF-SPEECH TO DISPATCH (t8-t1)": {
+  "p50_ms": 1147.316,
+  "p95_ms": 1377.159,
+  "max_ms": 1377.159,
+  "min_ms": 976.071
+ },
+ "END-OF-SPEECH TO FEEDBACK (t10-t1)": {
+  "p50_ms": 1148.257,
+  "p95_ms": 1377.547,
+  "max_ms": 1377.547,
+  "min_ms": 977.257
+ }
+}

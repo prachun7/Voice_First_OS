@@ -1,0 +1,19 @@
+#!/bin/sh
+# Installed systems: an extra GRUB entry that boots the default kernel with
+# voice activation disabled. Normal authentication is unchanged.
+set -e
+. /usr/lib/grub/grub-mkconfig_lib
+KERNEL=""
+for k in /boot/vmlinuz-*; do
+  case "$k" in *-rt-*|'/boot/vmlinuz-*') continue ;; esac
+  KERNEL=$(printf '%s\n%s\n' "$KERNEL" "$k" | sort -V | tail -1)
+done
+[ -n "$KERNEL" ] || exit 0
+VERSION=${KERNEL#/boot/vmlinuz-}
+ROOT_DEV=$(grub-probe --target=device /)
+cat <<GRUBEOF
+menuentry 'VoiceOS (safe mode: voice activation disabled)' --class debian {
+  linux /boot/vmlinuz-$VERSION root=$ROOT_DEV ro quiet voiceos.safe_mode=1
+  initrd /boot/initrd.img-$VERSION
+}
+GRUBEOF

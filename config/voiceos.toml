@@ -1,0 +1,87 @@
+# VoiceOS main configuration. Unknown keys are rejected at load time.
+
+[general]
+language = "en"          # language packs: see docs/models.md#languages
+dev_mode = false         # true only for tests: allows running outside a logind session
+
+[paths]
+# Relative to this config directory. Installed systems use /usr/share/voiceos/models.
+model_root = "../models"
+commands = "commands.json"
+
+[logging]
+level = "info"           # debug | info | notice | warning | error
+
+[tts]
+enabled = true
+voice = "en-us"
+rate = 175
+
+[asr]
+engine = "sherpa-streaming"
+model_dir = "asr/sherpa-onnx-streaming-zipformer-en-2023-06-26"
+int8 = true
+num_threads = 2
+provider = "cpu"         # "cuda" only if sherpa-onnx was built with CUDA; CPU is always the fallback
+rule1_min_trailing_silence = 1.2
+rule2_min_trailing_silence = 0.6
+rule3_min_utterance_length = 8.0
+max_utterance_s = 8.0
+min_confidence = 0.0     # mean token probability; calibrate per engine (docs/models.md)
+# Contextual biasing towards the command vocabulary. Measured on the synthetic
+# command corpus (test split, 240 utterances): intent accuracy 0.28 -> 0.52
+# (clean), 0.19 -> 0.40 (10 dB SNR); see docs/models.md#contextual-biasing.
+decoding = "modified_beam_search"
+max_active_paths = 4
+hotwords_file = "keywords/hotwords-zipformer-en-2023-06-26.txt"
+hotwords_score = 2.5
+# Energy endpoint (ms of silence after speech, relative to the calibrated noise
+# floor) that force-finalizes the stream; 0 = engine endpoint rules only.
+energy_endpoint_ms = 400   # measured: 400 -> p50 556 ms end-of-speech-to-dispatch; 250 -> p50 389 ms but clipped one word ending (docs/performance.md)
+fallback_engine = "sherpa-command-spotter"
+fallback_model_dir = "wakeword/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01"
+
+[wake]
+enabled = true
+# wakeword: "hey voice o s" then a command; push_to_talk: space bar / `voicectl ptt`;
+# continuous: every utterance is a command candidate (higher false-activation risk);
+# disabled: no voice commands.
+mode = "wakeword"
+phrase = "hey voice o s"
+model_dir = "wakeword/sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01"
+keywords_file = "keywords/wake.txt"
+threshold = 0.25
+score = 1.0
+command_window_ms = 6000
+
+[speaker]
+model = "speaker/wespeaker_en_voxceleb_resnet34_LM.onnx"
+num_threads = 1
+enrollment_utterances = 6
+# Cosine-similarity threshold. 0.0 = not calibrated (verification refused).
+# 0.84 is the equal-error-rate threshold measured on a SMALL human pilot set
+# (benchmarks/results/speaker-pilot.json: 3 dev speakers, 26 target trials,
+# EER 15.4%). It is NOT a universally secure value: recalibrate on recordings
+# from your microphone and users (docs/security.md#threshold-calibration).
+threshold = 0.84
+require_for_level1 = true
+profile_dir = ""         # default: $XDG_STATE_HOME/voiceos/speaker
+
+[bootstrap]
+challenge_phrases = [
+  "initialize voice control",
+  "the quick brown fox jumps over the lazy dog",
+  "seven green apples on the table",
+  "open the window to the morning light",
+  "my voice is my command",
+  "five red cars drive to the city",
+]
+min_transcript_similarity = 0.75
+manual_offer_after_failures = 3
+require_logind_session = true
+
+[telemetry]
+latency_csv = true       # per-command timestamps only (no text, no audio)
+record_audio = false     # explicit opt-in experimental recording
+log_transcripts = false  # transcripts can be sensitive; keep off unless debugging
+max_csv_bytes = 4194304

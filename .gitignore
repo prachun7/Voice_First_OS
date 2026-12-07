@@ -1,0 +1,7 @@
+/build/
+/third_party/sherpa-onnx/
+/models/*/
+!/models/manifest.json
+/.cache/
+*.pyc
+__pycache__/

@@ -1,0 +1,44 @@
+[Unit]
+Description=VoiceOS system-call dispatcher
+Documentation=man:voicectl(1) file:///usr/share/doc/voiceos/syscall-reference.md
+PartOf=voiceos.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/voice-dispatch --config /etc/voiceos
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=10s
+TimeoutStartSec=15s
+TimeoutStopSec=10s
+# Least privilege. Runs as the logged-in user; writes only to the workspace
+# and its state directory. No new privileges, no kernel or device access.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=%h/VoiceOSWorkspace %S/voiceos
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@mount @module @reboot @swap @raw-io @obsolete @cpu-emulation
+CapabilityBoundingSet=
+# PrivateDevices is intentionally NOT set: it is incompatible with user
+# managers on some systemd versions; the dispatcher opens no devices anyway.
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=voiceos.target

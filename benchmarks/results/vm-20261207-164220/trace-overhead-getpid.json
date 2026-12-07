@@ -1,0 +1,13 @@
+{
+  "operation_overhead_factor": 34.43758099352052,
+  "runs": 10,
+  "test": "getpid",
+  "traced": {
+    "operation_us_median": 79.723,
+    "process_wall_ms_median": 31.177376
+  },
+  "untraced": {
+    "operation_us_median": 2.315,
+    "process_wall_ms_median": 5.802875
+  }
+}

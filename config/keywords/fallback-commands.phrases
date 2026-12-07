@@ -1,0 +1,14 @@
+# Essential commands recognised by the fallback command spotter when the
+# primary streaming ASR is unavailable (recovery level 3).
+show system information
+show memory usage
+show disk usage
+show processor information
+show running processes
+list files
+stop listening
+resume listening
+repeat the last result
+cancel the command
+enter recovery mode
+confirm

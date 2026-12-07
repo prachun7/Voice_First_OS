@@ -1,0 +1,25 @@
+[Unit]
+Description=VoiceOS recovery coordinator (bounded-backoff restarts beyond systemd start limits)
+PartOf=voiceos.target
+# Independent of voiced: it must keep running when voiced is broken.
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/voice-recovery --config /etc/voiceos
+Restart=always
+RestartSec=5s
+WatchdogSec=30s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadOnlyPaths=%S/voiceos
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=64M
+
+[Install]
+WantedBy=voiceos.target
