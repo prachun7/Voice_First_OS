@@ -70,7 +70,7 @@ Human speech (the three LibriSpeech samples, 28.1 s of audio) through the full c
 * int8 is 2.6× faster than fp32 with identical output on these samples.
 * Greedy search scored 0/77 on the same files. The one error with the shipped configuration is an insertion ("on on") caused by beam search plus biasing, the price of the large intent-accuracy gain on commands (`docs/models.md`).
 * Model integrity verification (SHA-256 of the 9 files loaded at start) took 0.38–0.75 s; the total from start to `ModelsReady` was 4–6 s.
-* Cold vs warm: the first utterance after load took 532 ms of compute (cold) in the corpus run; warm RTFs are above.
+* Cold vs warm (`benchmarks/results/asr-cold-warm-synthetic20.json`, 20 short synthetic commands, sequential): model load 4.2 s; first utterance 710 ms of compute (cold); warm RTF 0.30–0.32. That RTF is higher than in the table above because `voice-bench` starts every utterance on a fresh stream, and the 1 s warm-up is counted in its compute time (in `voiced` the warm-up happens after the command, off the critical path).
 
 ## Micro-benchmarks
 

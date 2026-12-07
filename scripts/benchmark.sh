@@ -23,7 +23,8 @@ for prec in int8 fp32; do for th in 1 2 4; do
 done; done
 
 # 2. Micro-benchmarks (intent parse, policy, ring, resampler, IPC, dispatch).
-XDG_RUNTIME_DIR="$OUT/run" XDG_STATE_HOME="$OUT/state" bash -c '
+SCRATCH="$(mktemp -d)"; trap 'rm -rf "$SCRATCH"' EXIT
+XDG_RUNTIME_DIR="$SCRATCH/run" XDG_STATE_HOME="$SCRATCH/state" HOME="$SCRATCH" bash -c '
   mkdir -p "$XDG_RUNTIME_DIR" "$XDG_STATE_HOME"; chmod 700 "$XDG_RUNTIME_DIR"
   "'"$B"'/src/dispatcher/voice-dispatch" --config "'"$CFG"'" 2>/dev/null & P=$!
   sleep 1
@@ -36,7 +37,7 @@ RUNS=30; [[ $QUICK == 1 ]] && RUNS=10
 "$T/voice-trace/voice-trace" overhead --test mkdir --runs "$RUNS" > "$OUT/trace-overhead-mkdir.json"
 
 # 4. Scheduling (lab experiments; cyclictest if installed and permitted).
-for t in sched ctxsw; do "$B/src/dispatcher/voice-lab" --test $t --workspace "$OUT/lab" > "$OUT/lab-$t.json"; done
+for t in sched ctxsw; do "$B/src/dispatcher/voice-lab" --test $t --workspace "$SCRATCH/lab" > "$OUT/lab-$t.json"; done
 if command -v cyclictest >/dev/null; then
   cyclictest -q -m -t1 -p 80 -i 1000 -l 10000 --json="$OUT/cyclictest-idle.json" >/dev/null 2>&1 || echo "cyclictest needs root/RT privileges: skipped" > "$OUT/cyclictest-idle.txt"
 fi
