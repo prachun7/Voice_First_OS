@@ -1,0 +1,9 @@
+# Audio stack: ALSA (direct) and PipeWire with its ALSA plugin (shared use).
+alsa-utils
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+espeak-ng
+espeak-ng-data
+libespeak-ng1

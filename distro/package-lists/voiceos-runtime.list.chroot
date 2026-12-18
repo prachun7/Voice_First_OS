@@ -1,0 +1,7 @@
+# VoiceOS runtime dependencies (the voiceos and voiceos-models .debs are
+# placed in config/packages.chroot by scripts/build-iso.sh).
+libasound2t64
+libsystemd0
+libseccomp2
+libtomlplusplus3t64
+python3-minimal

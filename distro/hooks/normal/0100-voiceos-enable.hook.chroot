@@ -1,0 +1,5 @@
+#!/bin/sh
+# Enable VoiceOS for every user session. This is a user-level target only;
+# nothing at the system level depends on it, so boot and login cannot.
+set -e
+systemctl --global enable voiceos.target
