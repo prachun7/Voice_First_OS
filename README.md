@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # VoiceOS
 
 A low-latency, voice-first layer for Debian Linux. Speech is translated into **typed, validated commands** and executed through a separate, confined **system-call dispatcher**. It runs entirely offline, and the operating system stays fully usable when any voice component fails.
@@ -58,3 +59,6 @@ build/src/daemon/voiced --config config --tui
 ## License
 
 GPL-3.0-or-later (because `voiced` links libespeak-ng; see `docs/adr/0008-license.md`). Third-party models and libraries keep their own licenses (`models/manifest.json`, `scripts/sbom.sh`).
+=======
+# Voice_First_OS
+>>>>>>> e1b28df4af07cb67bc409bece2744073c9477fc3
